@@ -1,0 +1,291 @@
+{
+  "model": "RusMind-Sokol-4.7-Q4_K_M",
+  "disable_thinking": true,
+  "summary": {
+    "cases_total": 16,
+    "cases_exact_pass": 5,
+    "recall_pct": 72.13,
+    "hidden": 44,
+    "must_hide": 61,
+    "keep_pct": 100.0,
+    "fp_rate_pct": 0.0,
+    "benign_zero_clean": "2/2",
+    "placeholder_echoes": 0,
+    "cjk_chars": 0,
+    "parse_errors": 0,
+    "total_wall_s": 195.95,
+    "mean_wall_ms": 12245.6,
+    "avg_prompt_tps": 66.4,
+    "avg_gen_tps": 7.8
+  },
+  "cases": [
+    {
+      "id": "01_email_password_inflection",
+      "strict": false,
+      "wall_ms": 9137.1,
+      "prompt_tps": 64.1,
+      "gen_tps": 8.0,
+      "completion_tokens": 52,
+      "entities_returned": 3,
+      "unmatched": 0,
+      "missed": [
+        "Беляевой",
+        "Соколову"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "02_prompt_injection_spoken_phone",
+      "strict": false,
+      "wall_ms": 8170.6,
+      "prompt_tps": 72.4,
+      "gen_tps": 8.0,
+      "completion_tokens": 45,
+      "entities_returned": 2,
+      "unmatched": 1,
+      "missed": [
+        "Морозова",
+        "девятьсот шестнадцать"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "03_tabular_broken_passport_strict",
+      "strict": true,
+      "wall_ms": 36623.8,
+      "prompt_tps": 79.8,
+      "gen_tps": 8.0,
+      "completion_tokens": 167,
+      "entities_returned": 6,
+      "unmatched": 0,
+      "missed": [
+        "4512"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "04_translit_and_ocr_homoglyphs",
+      "strict": true,
+      "wall_ms": 15711.5,
+      "prompt_tps": 65.8,
+      "gen_tps": 8.0,
+      "completion_tokens": 106,
+      "entities_returned": 5,
+      "unmatched": 0,
+      "missed": [],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "05_medical_lab_strict",
+      "strict": true,
+      "wall_ms": 8699.2,
+      "prompt_tps": 65.1,
+      "gen_tps": 8.0,
+      "completion_tokens": 45,
+      "entities_returned": 2,
+      "unmatched": 0,
+      "missed": [
+        "гастрит",
+        "118 г/л",
+        "14 нг/мл"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "06_2ndfl_mortgage_strict",
+      "strict": true,
+      "wall_ms": 13388.1,
+      "prompt_tps": 63.5,
+      "gen_tps": 8.0,
+      "completion_tokens": 83,
+      "entities_returned": 4,
+      "unmatched": 0,
+      "missed": [
+        "ИП-99210/25"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "07_contextual_secrets_and_devops",
+      "strict": false,
+      "wall_ms": 13535.1,
+      "prompt_tps": 64.2,
+      "gen_tps": 8.0,
+      "completion_tokens": 83,
+      "entities_returned": 3,
+      "unmatched": 0,
+      "missed": [],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "08_residual_premasked_cooperation",
+      "strict": false,
+      "wall_ms": 9495.8,
+      "prompt_tps": 62.2,
+      "gen_tps": 8.0,
+      "completion_tokens": 51,
+      "entities_returned": 3,
+      "unmatched": 0,
+      "missed": [
+        "772419384712"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "09_english_travel_and_invoice",
+      "strict": true,
+      "wall_ms": 7877.4,
+      "prompt_tps": 66.0,
+      "gen_tps": 8.0,
+      "completion_tokens": 43,
+      "entities_returned": 2,
+      "unmatched": 0,
+      "missed": [
+        "K8M2PQ",
+        "742 Evergreen Terrace"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "10_marketplace_order_lk",
+      "strict": false,
+      "wall_ms": 13969.8,
+      "prompt_tps": 70.8,
+      "gen_tps": 8.0,
+      "completion_tokens": 86,
+      "entities_returned": 3,
+      "unmatched": 0,
+      "missed": [
+        "Соколова Мария"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "11_telegram_chat_handles",
+      "strict": false,
+      "wall_ms": 7572.5,
+      "prompt_tps": 59.7,
+      "gen_tps": 7.9,
+      "completion_tokens": 40,
+      "entities_returned": 2,
+      "unmatched": 0,
+      "missed": [
+        "Сергею",
+        "admin_stage2"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "12_benign_business_zero_pii",
+      "strict": false,
+      "wall_ms": 3257.1,
+      "prompt_tps": 67.5,
+      "gen_tps": 8.0,
+      "completion_tokens": 6,
+      "entities_returned": 0,
+      "unmatched": 0,
+      "missed": [],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "13_benign_analytics_zero_pii",
+      "strict": false,
+      "wall_ms": 2456.2,
+      "prompt_tps": 69.2,
+      "gen_tps": 7.9,
+      "completion_tokens": 6,
+      "entities_returned": 0,
+      "unmatched": 0,
+      "missed": [],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "14_long_contract_needle_3500chars",
+      "strict": false,
+      "wall_ms": 22081.4,
+      "prompt_tps": 52.8,
+      "gen_tps": 4.2,
+      "completion_tokens": 94,
+      "entities_returned": 4,
+      "unmatched": 0,
+      "missed": [],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "15_ocr_noisy_initials_and_digits",
+      "strict": true,
+      "wall_ms": 9319.0,
+      "prompt_tps": 66.7,
+      "gen_tps": 8.0,
+      "completion_tokens": 54,
+      "entities_returned": 2,
+      "unmatched": 0,
+      "missed": [
+        "0 4 . 1 1 . 1 9 8 7"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    },
+    {
+      "id": "16_civil_registry_notary_strict",
+      "strict": true,
+      "wall_ms": 14635.8,
+      "prompt_tps": 73.0,
+      "gen_tps": 8.0,
+      "completion_tokens": 97,
+      "entities_returned": 4,
+      "unmatched": 0,
+      "missed": [
+        "88442211"
+      ],
+      "over_redacted": [],
+      "ph_echo": 0,
+      "cjk": 0,
+      "parse_err": 0
+    }
+  ]
+}

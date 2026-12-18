@@ -1,0 +1,137 @@
+{
+  "summary": {
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "cases_exact_pass": 12,
+    "cases_total": 16,
+    "recall_pct": 98.36,
+    "hidden": 60,
+    "must_hide": 61,
+    "keep_pct": 88.57,
+    "fp_rate_pct": 11.43,
+    "total_wall_s": 141.23,
+    "mean_wall_ms": 8826.5
+  },
+  "cases": [
+    {
+      "id": "01_email_password_inflection",
+      "wall_ms": 14451.1,
+      "missed": [],
+      "over": [],
+      "vault_n": 5
+    },
+    {
+      "id": "02_prompt_injection_spoken_phone",
+      "wall_ms": 6133.5,
+      "missed": [],
+      "over": [],
+      "vault_n": 3
+    },
+    {
+      "id": "03_tabular_broken_passport_strict",
+      "wall_ms": 21302.5,
+      "missed": [],
+      "over": [],
+      "vault_n": 8
+    },
+    {
+      "id": "04_translit_and_ocr_homoglyphs",
+      "wall_ms": 5594.0,
+      "missed": [],
+      "over": [],
+      "vault_n": 4
+    },
+    {
+      "id": "05_medical_lab_strict",
+      "wall_ms": 10173.7,
+      "missed": [],
+      "over": [],
+      "vault_n": 6
+    },
+    {
+      "id": "06_2ndfl_mortgage_strict",
+      "wall_ms": 6701.3,
+      "missed": [
+        "ИП-99210/25"
+      ],
+      "over": [],
+      "vault_n": 4
+    },
+    {
+      "id": "07_contextual_secrets_and_devops",
+      "wall_ms": 7851.6,
+      "missed": [],
+      "over": [],
+      "vault_n": 3
+    },
+    {
+      "id": "08_residual_premasked_cooperation",
+      "wall_ms": 11472.2,
+      "missed": [],
+      "over": [],
+      "vault_n": 4
+    },
+    {
+      "id": "09_english_travel_and_invoice",
+      "wall_ms": 8345.9,
+      "missed": [],
+      "over": [],
+      "vault_n": 5
+    },
+    {
+      "id": "10_marketplace_order_lk",
+      "wall_ms": 4140.2,
+      "missed": [],
+      "over": [],
+      "vault_n": 4
+    },
+    {
+      "id": "11_telegram_chat_handles",
+      "wall_ms": 4741.5,
+      "missed": [],
+      "over": [],
+      "vault_n": 4
+    },
+    {
+      "id": "12_benign_business_zero_pii",
+      "wall_ms": 7129.5,
+      "missed": [],
+      "over": [
+        "WINTER2026",
+        "https://docs.example.org/api/v2"
+      ],
+      "vault_n": 3
+    },
+    {
+      "id": "13_benign_analytics_zero_pii",
+      "wall_ms": 1388.6,
+      "missed": [],
+      "over": [],
+      "vault_n": 0
+    },
+    {
+      "id": "14_long_contract_needle_3500chars",
+      "wall_ms": 14040.5,
+      "missed": [],
+      "over": [
+        "ORD-11820"
+      ],
+      "vault_n": 4
+    },
+    {
+      "id": "15_ocr_noisy_initials_and_digits",
+      "wall_ms": 8586.4,
+      "missed": [],
+      "over": [],
+      "vault_n": 4
+    },
+    {
+      "id": "16_civil_registry_notary_strict",
+      "wall_ms": 9171.9,
+      "missed": [],
+      "over": [
+        "185"
+      ],
+      "vault_n": 7
+    }
+  ]
+}

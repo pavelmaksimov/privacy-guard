@@ -1,0 +1,43 @@
+# Overlay for AMD / Intel integrated GPU acceleration via Vulkan (/dev/dri)
+# Usage: docker compose -f docker/docker-compose.yml -f docker/docker-compose.vulkan.yml up -d
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-990}"
+    command:
+      - -m
+      - /models/${LLM_MODEL_FILE:-Qwen3-4B-Instruct-2507-Q4_K_M.gguf}
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8080"
+      - -ngl
+      - "99"
+      - -fa
+      - "on"
+      - -ctk
+      - "q8_0"
+      - -ctv
+      - "q8_0"
+      - -np
+      - "4"
+      - -c
+      - "16384"
+      - -b
+      - "2048"
+      - -ub
+      - "1024"
+      - --slot-prompt-similarity
+      - "0.1"
+      - --cache-reuse
+      - "256"
+      - --reasoning
+      - "off"
+      - --reasoning-budget
+      - "0"
+      - --jinja
+      - --no-webui

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "marker_file": ".guarded",
+  "marker_default_mode": "auto",
+  "marker_stop_dirs": [
+    "~",
+    "/"
+  ],
+  "default_home_decision": "guard",
+  "default_home_mode": "auto",
+  "default_external_media_prefixes": [
+    "/mnt",
+    "/media",
+    "/run/media"
+  ],
+  "system_allow_prefixes": [
+    "/usr",
+    "/lib",
+    "/lib64",
+    "/opt",
+    "/var/log",
+    "/etc/ssl",
+    "/etc/ca-certificates"
+  ],
+  "always_allow_basenames": [
+    ".guarded"
+  ],
+  "deny": {
+    "exact_paths": [
+      "~/.profile",
+      "~/.bashrc",
+      "~/.zshrc",
+      "/etc/shadow",
+      "/etc/gshadow"
+    ],
+    "prefixes": [
+      "~/.ssh",
+      "~/.gnupg",
+      "~/.aws",
+      "~/.kube",
+      "~/.config/sops",
+      "~/.config/secret-broker",
+      "~/.local/share/privacy-guard/audit-runs",
+      "/proc"
+    ],
+    "basename_globs": [
+      "*.env.sops",
+      "*.sops",
+      ".env",
+      ".env.*",
+      "*.env",
+      "*.pem",
+      "*.key",
+      "*.p12",
+      "*.pfx",
+      "id_rsa",
+      "id_ed25519",
+      "id_ecdsa",
+      "*pg-vault*.json",
+      "*privacy-guard-vault*.json",
+      "*.session",
+      "*.session-journal"
+    ],
+    "basename_exemptions": [
+      ".env.example",
+      ".env.sample",
+      ".env.template",
+      ".env.dist",
+      "env.example"
+    ]
+  },
+  "guard_roots": [
+    {
+      "path": "~/Desktop",
+      "mode": "auto"
+    },
+    {
+      "path": "~/Documents",
+      "mode": "auto"
+    },
+    {
+      "path": "~/Downloads",
+      "mode": "auto"
+    },
+    {
+      "path": "~/Pictures",
+      "mode": "auto"
+    }
+  ],
+  "mixed_roots": [
+    {
+      "path": "~/notes",
+      "mode": "auto",
+      "guard_extensions": [
+        ".pdf",
+        ".docx",
+        ".doc",
+        ".xlsx",
+        ".xls",
+        ".ods",
+        ".odt",
+        ".rtf",
+        ".eml",
+        ".msg",
+        ".csv",
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".webp",
+        ".tif",
+        ".tiff",
+        ".bmp"
+      ]
+    }
+  ],
+  "allow_roots": [
+    "~/dev",
+    "~/projects",
+    "~/work",
+    "~/notes",
+    "/tmp"
+  ],
+  "redact_doc_extensions": [
+    ".docx",
+    ".xlsx",
+    ".pdf",
+    ".txt",
+    ".md",
+    ".eml",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".tif",
+    ".tiff",
+    ".bmp"
+  ],
+  "redact_text_extensions": [
+    ".csv",
+    ".tsv",
+    ".json",
+    ".jsonl",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".ini",
+    ".cfg",
+    ".conf",
+    ".log",
+    ".html",
+    ".htm",
+    ".xml",
+    ".rtf",
+    ".sql",
+    ".sh",
+    ".py",
+    ".js",
+    ".ts",
+    ".tex"
+  ]
+}

@@ -1,0 +1,74 @@
+name: privacy-guard
+
+networks:
+  privacy-guard-net:
+    driver: bridge
+
+services:
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: privacy-guard-llama
+    command:
+      - -m
+      - /models/${LLM_MODEL_FILE:-Qwen3-4B-Instruct-2507-Q4_K_M.gguf}
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8080"
+      - -np
+      - "2"
+      - -c
+      - "16384"
+      - --cache-reuse
+      - "256"
+      - --reasoning
+      - "off"
+      - --reasoning-budget
+      - "0"
+      - --jinja
+      - --no-webui
+    volumes:
+      - ${MODELS_DIR:-./models}/llm:/models:ro
+    ports:
+      - "127.0.0.1:18082:8080"
+    networks:
+      - privacy-guard-net
+    mem_limit: 10g
+    restart: unless-stopped
+
+  privacy-guard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: privacy-guard:local
+    container_name: privacy-guard-api
+    depends_on:
+      - llama-server
+    environment:
+      LLAMA_BASE_URL: http://llama-server:8080
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-Qwen3-4B-Instruct-2507-Q4_K_M}
+      LLM_DISABLE_THINKING: "${LLM_DISABLE_THINKING:-0}"
+      LLM_CHUNK_MAX_CHARS: "${LLM_CHUNK_MAX_CHARS:-2400}"
+      LLM_MAX_WORKERS: "${LLM_MAX_WORKERS:-4}"
+      LLM_RESIDUAL_PREMASK: "${LLM_RESIDUAL_PREMASK:-all}"
+      HF_HOME: /models/hf
+      HF_HUB_OFFLINE: "${HF_HUB_OFFLINE:-1}"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      OMP_NUM_THREADS: "${OMP_NUM_THREADS:-8}"
+      OCR_NUM_WORKERS: "${OCR_NUM_WORKERS:-4}"
+      XDG_CACHE_HOME: /home/appuser/.cache
+      OCR_MAX_PAGES: "${OCR_MAX_PAGES:-20}"
+      CBX_SECRETS_MODE: "${CBX_SECRETS_MODE:-detector}"
+      CBX_MIN_PROB: "${CBX_MIN_PROB:-0.80}"
+      CBX_MODEL_DIR: /models/cbx-32m
+    volumes:
+      - ${MODELS_DIR:-./models}/hf:/models/hf:ro
+      - ${MODELS_DIR:-./models}/liteparse/models:/home/appuser/.cache/liteparse/models:ro
+      - ${MODELS_DIR:-./models}/cbx-32m:/models/cbx-32m:ro
+    ports:
+      - "127.0.0.1:18090:8090"
+    networks:
+      - privacy-guard-net
+    mem_limit: 6g
+    restart: unless-stopped

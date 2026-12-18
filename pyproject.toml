@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privacy-guard"
+version = "0.1.0"
+description = "Local fail-closed PII and secrets redaction gateway, CLI, PreToolUse path-guard hooks, and read-only red-team auditor for AI coding agents"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Pavel Maksimov" },
+]
+requires-python = ">=3.11"
+# The thin CLI, core regex/alignment redactor, and read-only red-team auditor have ZERO runtime dependencies.
+dependencies = []
+keywords = [
+    "ai-agents",
+    "privacy",
+    "pii",
+    "redaction",
+    "dlp",
+    "security",
+    "claude-code",
+    "cursor",
+    "local-llm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+server = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "openpyxl>=3.1",
+    "pillow>=10.4",
+]
+ocr = [
+    "liteparse>=0.1",
+    "pillow>=10.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+    "openpyxl>=3.1",
+]
+
+[project.scripts]
+privacy-guard = "privacy_guard.cli:main"
+privacy-guard-audit = "privacy_guard.auditor:main"
+
+[project.urls]
+"Homepage" = "https://github.com/pavelmaksimov/privacy-guard"
+"Bug Tracker" = "https://github.com/pavelmaksimov/privacy-guard/issues"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+include = ["src/**/*.py", "tests/**/*.py", "benchmarks/**/*.py"]
